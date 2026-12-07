@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA PLAY | Portal do Revendedor</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="wrap">
+<header><div class="brand">NOVA <span>PLAY</span></div><p>Portal do revendedor autorizado</p></header>
+<section id="login" class="panel"><h1>Acesso do revendedor</h1><form id="loginForm">
+<label>Usuário<input id="username" autocomplete="username" required></label>
+<label>Senha<input id="password" type="password" autocomplete="current-password" required></label>
+<button>Entrar</button><p id="loginError" class="error"></p></form></section>
+<section id="dashboard" hidden>
+<div class="toolbar"><h1>Meu painel</h1><button id="logout" class="secondary">Sair</button></div>
+<p id="welcome" class="muted"></p>
+<div class="stats">
+<article class="panel"><small>Créditos disponíveis</small><strong id="credits">0</strong></article>
+<article class="panel"><small>Códigos gerados</small><strong id="licenses">0</strong></article>
+<article class="panel"><small>Códigos ativos</small><strong id="active">0</strong></article></div>
+<section class="panel"><h2>Gerar código de cliente</h2><form id="createForm">
+<label>Identificação do cliente<input id="label" maxlength="80" placeholder="Nome ou referência do cliente"></label>
+<button>Usar 1 crédito e gerar código</button></form><div id="newCode" class="newcode" hidden></div>
+<p class="muted">Cada código consome 1 crédito. A validade e o limite de aparelhos são definidos pelo administrador.</p></section>
+<section class="panel"><h2>Meus clientes</h2><div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Código</th><th>Status</th><th>Aparelhos</th><th>Validade</th></tr></thead><tbody id="myLicenses"></tbody></table></div></section>
+<p id="notice" class="muted"></p></section></main><script src="/reseller.js"></script></body></html>

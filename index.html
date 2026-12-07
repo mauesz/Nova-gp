@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NOVA PLAY | Administração</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header><div class="brand">NOVA <span>PLAY</span></div><p>Central de licenças e dispositivos</p></header>
+    <section id="login" class="panel">
+      <h1>Acesso administrativo</h1>
+      <form id="loginForm">
+        <label>Usuário<input id="username" autocomplete="username" required value="admin"></label>
+        <label>Senha<input id="password" type="password" autocomplete="current-password" required></label>
+        <button>Entrar</button><p id="loginError" class="error"></p>
+      </form>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="toolbar"><h1>Painel administrativo</h1><button id="logout" class="secondary">Sair</button></div>
+      <div class="stats">
+        <article class="panel"><small>Licenças</small><strong id="totalLicenses">0</strong></article>
+        <article class="panel"><small>Licenças ativas</small><strong id="activeLicenses">0</strong></article>
+        <article class="panel"><small>Dispositivos ativos</small><strong id="activeDevices">0</strong></article>
+      </div>
+      <section class="panel">
+        <h2>Gerar licença</h2>
+        <form id="createForm" class="create">
+          <label>Identificação / cliente<input id="label" maxlength="80" placeholder="Ex.: Cliente 001"></label>
+          <label>Dispositivos<select id="maxDevices"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label>Validade (dias)<input id="days" type="number" min="1" max="3650" value="30" required></label>
+          <button>Gerar código</button>
+        </form>
+        <div id="newCode" class="newcode" hidden></div>
+      </section>
+      <section class="panel">
+        <div class="toolbar"><h2>Licenças</h2><button id="refresh" class="secondary">Atualizar</button></div>
+        <div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Código</th><th>Status</th><th>Dispositivos</th><th>Validade</th><th>Ações</th></tr></thead><tbody id="licenses"></tbody></table></div>
+      </section>
+
+      <section class="panel">
+        <h2>Cadastrar revendedor</h2>
+        <form id="resellerForm" class="create">
+          <label>Nome<input id="resellerName" maxlength="80" required placeholder="Nome do revendedor"></label>
+          <label>Usuário<input id="resellerUser" minlength="4" maxlength="32" required placeholder="usuario"></label>
+          <label>Senha inicial<input id="resellerPass" type="password" minlength="10" required placeholder="Mínimo 10 caracteres"></label>
+          <label>Créditos iniciais<input id="resellerCredits" type="number" min="0" max="100000" value="0"></label>
+          <label>Dispositivos por código<select id="resellerDevices"><option>1</option><option>2</option><option>3</option></select></label>
+          <label>Validade do código (dias)<input id="resellerValidity" type="number" min="1" max="3650" value="30"></label>
+          <button>Cadastrar revendedor</button>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="toolbar"><h2>Revendedores e créditos</h2><button id="refreshResellers" class="secondary">Atualizar</button></div>
+        <div class="tablewrap"><table><thead><tr><th>Revendedor</th><th>Usuário</th><th>Créditos</th><th>Regra por código</th><th>Status</th><th>Ações</th></tr></thead><tbody id="resellers"></tbody></table></div>
+      </section>
+
+      <section class="panel" id="creditHistoryPanel" hidden>
+        <div class="toolbar"><div><h2>Extrato financeiro</h2><p id="creditHistoryTitle" class="muted"></p></div><button id="closeCreditHistory" class="secondary">Fechar extrato</button></div>
+        <div class="stats credit-stats">
+          <article class="panel"><small>Saldo atual</small><strong id="ledgerBalance">0</strong></article>
+          <article class="panel"><small>Total recarregado</small><strong id="ledgerRecharged">0</strong></article>
+          <article class="panel"><small>Total consumido</small><strong id="ledgerConsumed">0</strong></article>
+        </div>
+        <div class="tablewrap"><table><thead><tr><th>Data e hora</th><th>Operação</th><th>Créditos</th><th>Saldo após operação</th><th>Descrição</th><th>Responsável</th></tr></thead><tbody id="creditHistory"></tbody></table></div>
+        <p id="creditHistoryEmpty" class="muted" hidden>Nenhuma movimentação registrada para este revendedor.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Dispositivos da licença selecionada</h2><p class="muted">Selecione “Dispositivos” em uma licença para consultar e bloquear aparelhos.</p>
+        <div class="tablewrap"><table><thead><tr><th>Dispositivo</th><th>ID</th><th>Status</th><th>Último acesso</th><th>Ação</th></tr></thead><tbody id="devices"></tbody></table></div>
+      </section>
+      <p id="notice" class="muted"></p>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body></html>

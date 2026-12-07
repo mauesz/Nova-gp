@@ -1,0 +1,17 @@
+:root{color-scheme:dark;--bg:#090909;--panel:#191919;--red:#e50914;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#242020 0,var(--bg) 55%);color:#fff;font:16px Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:28px 22px 60px}header{margin-bottom:28px}.brand{font-weight:900;font-size:30px;letter-spacing:1px}.brand span{color:var(--red)}header p,.muted,small{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid #303030;border-radius:13px;padding:22px;margin:16px 0;box-shadow:0 10px 30px #0004}
+h1{font-size:24px;margin:0 0 18px}h2{font-size:19px;margin:0 0 16px}
+label{display:flex;flex-direction:column;gap:8px;color:#ddd;font-size:14px;margin-bottom:14px}
+input,select{background:#0d0d0d;color:#fff;border:1px solid #444;border-radius:8px;padding:13px;font-size:16px;min-width:0}
+button{background:var(--red);color:white;border:0;border-radius:8px;padding:13px 18px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.15)}button.secondary{background:#333}
+#login{max-width:440px}#login form{display:grid;gap:6px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stats article{margin:0}.stats strong{display:block;font-size:32px;margin-top:8px}
+.create{display:grid;grid-template-columns:2fr 1fr 1fr auto;align-items:end;gap:12px}.create label{margin:0}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #333;font-size:14px}th{color:#aaa;font-weight:600}
+td button{padding:8px 10px;margin:2px;font-size:12px}.newcode{margin-top:16px;padding:15px;border:1px dashed var(--red);border-radius:9px;overflow-wrap:anywhere}.newcode strong{font-size:21px;letter-spacing:2px;color:#ff6b70}.error{color:#ff7777}.muted{font-size:13px}
+@media(max-width:700px){.stats{grid-template-columns:1fr}.create{grid-template-columns:1fr}.toolbar{align-items:flex-start}}
+
+.credit-stats{grid-template-columns:repeat(3,1fr);margin:14px 0}.credit-stats .panel{margin:0;padding:16px}.credit-stats strong{font-size:26px}.ledger-positive{color:#70df9b;font-weight:700}.ledger-negative{color:#ff8585;font-weight:700}#creditHistoryPanel{scroll-margin-top:16px}
+@media(max-width:700px){.credit-stats{grid-template-columns:1fr}}
